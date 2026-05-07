@@ -5,6 +5,10 @@ import App from './components/App/App.tsx'
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <App />
+        <App
+            mainDogAmount={__MAIN_DOG_AMOUNT__}
+            thumbsDogAmount={__THUMBS_DOG_AMOUNT__}
+            favoritesSize={__FAVORITES_SIZE__}
+        />
     </StrictMode>
 )

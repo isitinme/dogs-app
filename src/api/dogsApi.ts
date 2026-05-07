@@ -1,4 +1,4 @@
-import type { DogImageResponse } from "../components/types";
+import type { DogImageResponse } from "../types";
 
 const RANDOM_DOG_API_URL = 'https://dog.ceo/api/breeds/image/random';
 
@@ -10,8 +10,8 @@ export const fetchRandomDogs = async ({ amount }: { amount?: number }): Promise<
             throw new Error('Failed to fetch random dogs');
         }
         return response.json();
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error fetching random dogs:', error);
-        return { message: [error.message], status: 'error' };
+        return { message: [error?.message as string], status: 'error' };
     }
 }

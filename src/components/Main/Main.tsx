@@ -1,31 +1,27 @@
-import { Suspense, useEffect, useState } from "react";
 import DogItem from "../DogItem/DogItem";
-import DogData from "../DogData/DogData";
-import { fetchRandomDogs } from "../../api/dogsApi";
+import type { Dog } from "../../types";
 
-function Main() {
-    const [dogItemsPromise, setDogItemsPromise] = useState<Promise<any> | null>(null);
-    
-    useEffect(() => {
-        const dogItemsPromise = fetchRandomDogs({ amount: 10 });
-        setDogItemsPromise(dogItemsPromise);
-    }, []); 
+interface MainProps {
+    mainDog: Dog | null;
+    onFavoriteClick: (dog: Dog) => void;
+}
 
-    if (!dogItemsPromise) {
-        return <main className="Main grid grid-cols-5 grid-rows-2 gap-4 p-4">Loading...</main>;
+function Main({ mainDog, onFavoriteClick }: MainProps) {
+    if (!mainDog) {
+        return <main className="Main p-4 bg-gray-100 text-center">Loading...</main>;
     }
 
     return (
-        <main className="Main grid grid-cols-5 grid-rows-2 gap-4 p-4">
-            <Suspense fallback="Loading...">
-                <DogData
-                    dogsPromise={dogItemsPromise}
-                    Component={DogItem}
-                    componentProps={{ classNames: "transition-transform duration-300 hover:scale-105 aspect-3/2 cursor-pointer" }}
-                />
-            </Suspense>
+        <main className="Main p-4 bg-gray-100 text-center flex items-center justify-center">
+            <DogItem
+                imageUrl={mainDog.imageUrl}
+                breed={mainDog.breed}
+                classNames="h-100"
+                shouldRenderFavoriteButton={true}
+                onFavoriteClick={() => onFavoriteClick(mainDog)}
+            />
         </main>
     );
-}  
+}
 
 export default Main;
