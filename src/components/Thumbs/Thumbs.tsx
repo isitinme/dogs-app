@@ -2,7 +2,7 @@ import DogItem from "../DogItem/DogItem";
 import type { Dog } from "../../types";
 
 interface ThumbsProps {
-    onSelectDog: (dog: any) => void;
+    onSelectDog: (dog: Dog) => void;
     items: Dog[];
 }
 

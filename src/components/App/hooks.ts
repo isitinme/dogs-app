@@ -7,14 +7,22 @@ export const useDogs = ({ amount }: { amount: number }) => {
     const [dogs, setDogs] = useState<Dog[]>([]);
 
     useEffect(() => {
+        let isMounted = true;
+
         const fetchDogs = async () => {
             const dogsData = await fetchRandomDogs({ amount });
             const dogs = convertToDogs(dogsData);
-            setDogs(dogs);
+
+            if (isMounted) {
+                setDogs(dogs);
+            }
         };
-        if (dogs.length < amount) {
-            fetchDogs();
-        }
+
+        fetchDogs();
+
+        return () => {
+            isMounted = false;
+        };
     }, [amount]);
 
     return dogs;
