@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Main from '../Main/Main';
 import Thumbs from '../Thumbs/Thumbs';
 import Favorites from '../Favorites/Favorites';
@@ -12,20 +12,12 @@ interface AppProps {
 }
 
 function App({ mainDogAmount, thumbsDogAmount, favoritesSize }: AppProps) {
-    const [mainDog, setMainDog] = useState<Dog | null>(null);
-    const [dogThumbs, setThumbs] = useState<Dog[]>([]);
+    const [selectedMainDog, setSelectedMainDog] = useState<Dog | null>(null);
     const [favorites, setFavorites] = useState<Dog[]>([]);
 
     const allDogs = useDogs({ amount: mainDogAmount + thumbsDogAmount });
-    useEffect(() => {
-        if (allDogs.length > 0) {
-            const [main, ...thumbs] = allDogs;
-            if (main) {
-                setMainDog(main);
-                setThumbs(thumbs);
-            };
-        }
-    }, [allDogs]);
+    const [initialMainDog = null, ...dogThumbs] = allDogs;
+    const mainDog = selectedMainDog ?? initialMainDog;
 
     const handleFavoriteClick = (dog: Dog) => {
         setFavorites((currentFavorites) => {
@@ -50,7 +42,7 @@ function App({ mainDogAmount, thumbsDogAmount, favoritesSize }: AppProps) {
                 </div>
                 <div className="grid w-full grid-cols-12 gap-4">
                     <div className="col-span-6 col-start-4">
-                        <Thumbs onSelectDog={setMainDog} items={dogThumbs} />
+                        <Thumbs onSelectDog={setSelectedMainDog} items={dogThumbs} />
                     </div>
                     <div className="col-span-2 col-start-11">
                         <Favorites

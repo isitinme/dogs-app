@@ -10,8 +10,10 @@ export const fetchRandomDogs = async ({ amount }: { amount?: number }): Promise<
             throw new Error('Failed to fetch random dogs');
         }
         return response.json();
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+
         console.error('Error fetching random dogs:', error);
-        return { message: [error?.message as string], status: 'error' };
+        return { message: [message], status: 'error' };
     }
 }
